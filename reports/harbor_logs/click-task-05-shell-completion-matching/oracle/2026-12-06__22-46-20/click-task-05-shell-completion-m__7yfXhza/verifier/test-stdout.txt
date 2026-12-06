@@ -1,0 +1,28 @@
+=== REGRESSION ===
+........................................................................ [ 11%]
+...................................x.................................... [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+.....................sssssssssssssssssssss.............................. [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+628 passed, 21 skipped, 1 xfailed in 1.31s
+
+=== FEATURE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 4 items
+
+../tests/test_feature_shell_completion_matching.py::test_prefix_and_substring_modes PASSED [ 25%]
+../tests/test_feature_shell_completion_matching.py::test_fuzzy_ranking_order PASSED [ 50%]
+../tests/test_feature_shell_completion_matching.py::test_empty_incomplete_returns_all PASSED [ 75%]
+../tests/test_feature_shell_completion_matching.py::test_invalid_mode_raises_and_shellcomplete_filter PASSED [100%]
+
+============================== 4 passed in 0.05s ===============================
+
+REWARD=1.0 (reg_ok=True, feat=4/4)

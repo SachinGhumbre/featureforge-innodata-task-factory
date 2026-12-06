@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-01-duration-param-type"
+    },
+    "trial_name": "click-task-01-duration-param-typ__F55CDvZ",
+    "trials_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-01-duration-param-type\\nop\\2026-12-06__22-39-36",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6c38e5bc-c75b-4a81-8d44-95dcce1e8620"
+}

@@ -1,0 +1,37 @@
+=== REGRESSION ===
+........................................................................ [ 11%]
+...................................x.................................... [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+.....................sssssssssssssssssssss.............................. [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+628 passed, 21 skipped, 1 xfailed in 1.24s
+
+=== FEATURE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+__________ ERROR collecting test_feature_shell_completion_matching.py __________
+ImportError while importing test module '/tests/test_feature_shell_completion_matching.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tests/test_feature_shell_completion_matching.py:3: in <module>
+    from click.shell_completion import CompletionItem, ShellComplete, match_completions
+E   ImportError: cannot import name 'match_completions' from 'click.shell_completion' (/app/src/click/shell_completion.py). Did you mean: 'shell_completion'?
+=========================== short test summary info ============================
+ERROR ../tests/test_feature_shell_completion_matching.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.10s ===============================
+
+REWARD=0.0 (reg_ok=True, feat=0/4)

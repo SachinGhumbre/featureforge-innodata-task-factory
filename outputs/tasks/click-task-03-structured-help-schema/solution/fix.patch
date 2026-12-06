@@ -1,0 +1,88 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index ddd2a2f..5c0b32d 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -275,11 +275,83 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def write_structured_json(self, data: dict[str, t.Any], indent: int = 2) -> None:
++        """Write a structured dictionary as formatted JSON to the buffer."""
++        import json
++
++        self.write(json.dumps(data, indent=indent, sort_keys=False))
++        self.write("\n")
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)
+ 
+ 
++def _normalize_schema_default(val: t.Any) -> t.Any:
++    if val is None or isinstance(val, (bool, int, float, str)):
++        return val
++    if isinstance(val, (list, tuple)):
++        return [_normalize_schema_default(x) for x in val]
++    if isinstance(val, dict):
++        return {str(k): _normalize_schema_default(v) for k, v in val.items()}
++    if "UNSET" in repr(val):
++        return None
++    if callable(val):
++        return f"<callable:{getattr(val, '__name__', 'fn')}>"
++    return str(val)
++
++
++def export_command_schema(
++    command: t.Any, ctx: t.Any = None, include_hidden: bool = True
++) -> dict[str, t.Any]:
++    """Export a Click Command or Group as a JSON-serializable schema dictionary."""
++    params_out = []
++    for p in getattr(command, "params", []):
++        params_out.append({
++            "name": p.name,
++            "param_type_name": getattr(getattr(p, "type", None), "name", "text"),
++            "opts": list(getattr(p, "opts", [])),
++            "required": bool(getattr(p, "required", False)),
++            "multiple": bool(getattr(p, "multiple", False)),
++            "is_flag": bool(getattr(p, "is_flag", False)),
++            "default": _normalize_schema_default(getattr(p, "default", None)),
++            "envvar": getattr(p, "envvar", None),
++        })
++
++    subcommands_out: dict[str, t.Any] = {}
++    if hasattr(command, "list_commands") and hasattr(command, "get_command"):
++        if ctx is None:
++            from .core import Context
++            ctx = Context(command)
++        for sub_name in command.list_commands(ctx):
++            sub_cmd = command.get_command(ctx, sub_name)
++            if sub_cmd is None:
++                continue
++            if not include_hidden and getattr(sub_cmd, "hidden", False):
++                continue
++            subcommands_out[sub_name] = export_command_schema(sub_cmd, ctx=None, include_hidden=include_hidden)
++
++    return {
++        "name": command.name or "",
++        "help": (command.help or "").strip(),
++        "hidden": bool(getattr(command, "hidden", False)),
++        "params": params_out,
++        "subcommands": subcommands_out,
++    }
++
++
++def format_command_schema_json(
++    command: t.Any, ctx: t.Any = None, indent: int = 2, include_hidden: bool = True
++) -> str:
++    """Serialize `export_command_schema` output to a JSON string."""
++    import json
++
++    return json.dumps(
++        export_command_schema(command, ctx=ctx, include_hidden=include_hidden),
++        indent=indent,
++    )
++
++
+ def join_options(options: t.Sequence[str]) -> t.Tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,

@@ -1,0 +1,7 @@
+[
+  "/tests/test_feature_duration_param_type.py::test_duration_basic_units",
+  "/tests/test_feature_duration_param_type.py::test_duration_compound_and_whitespace",
+  "/tests/test_feature_duration_param_type.py::test_duration_output_units_and_bounds",
+  "/tests/test_feature_duration_param_type.py::test_duration_invalid_inputs",
+  "/tests/test_feature_duration_param_type.py::test_duration_cli_integration"
+]

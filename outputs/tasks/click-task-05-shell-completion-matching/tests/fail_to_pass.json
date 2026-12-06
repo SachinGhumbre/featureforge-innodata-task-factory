@@ -1,0 +1,6 @@
+[
+  "/tests/test_feature_shell_completion_matching.py::test_prefix_and_substring_modes",
+  "/tests/test_feature_shell_completion_matching.py::test_fuzzy_ranking_order",
+  "/tests/test_feature_shell_completion_matching.py::test_empty_incomplete_returns_all",
+  "/tests/test_feature_shell_completion_matching.py::test_invalid_mode_raises_and_shellcomplete_filter"
+]

@@ -1,0 +1,75 @@
+{
+  "task_count": 5,
+  "distinct_axes": 5,
+  "axes": [
+    "Axis 1: Parameter Type / Value Validation & Coercion Rules",
+    "Axis 2: Command / Group Dispatch & Lifecycle Hooks",
+    "Axis 3: Help / Usage Formatting & Structured Introspection",
+    "Axis 4: Context / Env & Config Resolution Precedence",
+    "Axis 5: Shell Completion / Interactive Prompt Behavior"
+  ],
+  "mean_file_jaccard_distance": 1.0,
+  "mean_symbol_jaccard_distance": 1.0,
+  "pairwise": [
+    {
+      "task_a": "click-task-01-duration-param-type",
+      "task_b": "click-task-02-group-lifecycle-hooks",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-01-duration-param-type",
+      "task_b": "click-task-03-structured-help-schema",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-01-duration-param-type",
+      "task_b": "click-task-04-config-defaults-precedence",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-01-duration-param-type",
+      "task_b": "click-task-05-shell-completion-matching",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-02-group-lifecycle-hooks",
+      "task_b": "click-task-03-structured-help-schema",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-02-group-lifecycle-hooks",
+      "task_b": "click-task-04-config-defaults-precedence",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-02-group-lifecycle-hooks",
+      "task_b": "click-task-05-shell-completion-matching",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-03-structured-help-schema",
+      "task_b": "click-task-04-config-defaults-precedence",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-03-structured-help-schema",
+      "task_b": "click-task-05-shell-completion-matching",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    },
+    {
+      "task_a": "click-task-04-config-defaults-precedence",
+      "task_b": "click-task-05-shell-completion-matching",
+      "file_jaccard_distance": 1.0,
+      "symbol_jaccard_distance": 1.0
+    }
+  ]
+}

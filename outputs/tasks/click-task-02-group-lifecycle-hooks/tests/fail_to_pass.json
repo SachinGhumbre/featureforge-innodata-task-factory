@@ -1,0 +1,6 @@
+[
+  "/tests/test_feature_group_lifecycle_hooks.py::test_hooks_fifo_order",
+  "/tests/test_feature_group_lifecycle_hooks.py::test_before_invoke_abort_blocks_subcommand",
+  "/tests/test_feature_group_lifecycle_hooks.py::test_after_invoke_transforms_or_preserves_result",
+  "/tests/test_feature_group_lifecycle_hooks.py::test_group_without_hooks_unchanged"
+]

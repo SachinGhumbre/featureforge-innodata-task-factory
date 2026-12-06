@@ -1,0 +1,279 @@
+{
+  "target_repo": "pallets/click",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "harbor_version": "0.25.x",
+  "tasks": [
+    {
+      "slug": "click-task-01-duration-param-type",
+      "axis": "Axis 1: Parameter Type / Value Validation & Coercion Rules",
+      "touched_files": [
+        "src/click/types.py"
+      ],
+      "modified_symbols": [
+        "DurationParamType",
+        "DurationParamType._parse_seconds",
+        "DurationParamType.convert",
+        "DURATION"
+      ],
+      "task_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-01-duration-param-type",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation": {
+        "task": "click-task-01-duration-param-type",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "flip_in@line28",
+            "killed": true,
+            "pytest_rc": 4
+          },
+          {
+            "mutant": "flip_isinstance@line41",
+            "killed": true,
+            "pytest_rc": 1
+          },
+          {
+            "mutant": "flip_isinstance@line43",
+            "killed": true,
+            "pytest_rc": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "click-task-02-group-lifecycle-hooks",
+      "axis": "Axis 2: Command / Group Dispatch & Lifecycle Hooks",
+      "touched_files": [
+        "src/click/core.py"
+      ],
+      "modified_symbols": [
+        "Group.before_invoke",
+        "Group.after_invoke",
+        "Group.invoke"
+      ],
+      "task_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-02-group-lifecycle-hooks",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation": {
+        "task": "click-task-02-group-lifecycle-hooks",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "flip_in@line41",
+            "killed": true,
+            "pytest_rc": 4
+          },
+          {
+            "mutant": "flip_in@line44",
+            "killed": true,
+            "pytest_rc": 4
+          },
+          {
+            "mutant": "weaken_not_none@line46",
+            "killed": true,
+            "pytest_rc": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "click-task-03-structured-help-schema",
+      "axis": "Axis 3: Help / Usage Formatting & Structured Introspection",
+      "touched_files": [
+        "src/click/formatting.py"
+      ],
+      "modified_symbols": [
+        "HelpFormatter.write_structured_json",
+        "export_command_schema",
+        "format_command_schema_json"
+      ],
+      "task_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-03-structured-help-schema",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation": {
+        "task": "click-task-03-structured-help-schema",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "weaken_is_none@line22",
+            "killed": true,
+            "pytest_rc": 1
+          },
+          {
+            "mutant": "flip_isinstance@line22",
+            "killed": true,
+            "pytest_rc": 1
+          },
+          {
+            "mutant": "flip_isinstance@line24",
+            "killed": true,
+            "pytest_rc": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "click-task-04-config-defaults-precedence",
+      "axis": "Axis 4: Context / Env & Config Resolution Precedence",
+      "touched_files": [
+        "src/click/decorators.py"
+      ],
+      "modified_symbols": [
+        "config_defaults"
+      ],
+      "task_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-04-config-defaults-precedence",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation": {
+        "task": "click-task-04-config-defaults-precedence",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "flip_callable@line27",
+            "killed": true,
+            "pytest_rc": 4
+          },
+          {
+            "mutant": "flip_if_section@line28",
+            "killed": true,
+            "pytest_rc": 1
+          },
+          {
+            "mutant": "flip_isinstance@line29",
+            "killed": true,
+            "pytest_rc": 1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "click-task-05-shell-completion-matching",
+      "axis": "Axis 5: Shell Completion / Interactive Prompt Behavior",
+      "touched_files": [
+        "src/click/shell_completion.py"
+      ],
+      "modified_symbols": [
+        "match_completions",
+        "ShellComplete.filter_completions"
+      ],
+      "task_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-05-shell-completion-matching",
+      "nop_reward": 0.0,
+      "oracle_reward": 1.0,
+      "mutation": {
+        "task": "click-task-05-shell-completion-matching",
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "flip_in@line16",
+            "killed": true,
+            "pytest_rc": 2
+          },
+          {
+            "mutant": "invert_eq@line24",
+            "killed": true,
+            "pytest_rc": 1
+          },
+          {
+            "mutant": "flip_in@line26",
+            "killed": true,
+            "pytest_rc": 2
+          }
+        ]
+      }
+    }
+  ],
+  "diversity": {
+    "task_count": 5,
+    "distinct_axes": 5,
+    "axes": [
+      "Axis 1: Parameter Type / Value Validation & Coercion Rules",
+      "Axis 2: Command / Group Dispatch & Lifecycle Hooks",
+      "Axis 3: Help / Usage Formatting & Structured Introspection",
+      "Axis 4: Context / Env & Config Resolution Precedence",
+      "Axis 5: Shell Completion / Interactive Prompt Behavior"
+    ],
+    "mean_file_jaccard_distance": 1.0,
+    "mean_symbol_jaccard_distance": 1.0,
+    "pairwise": [
+      {
+        "task_a": "click-task-01-duration-param-type",
+        "task_b": "click-task-02-group-lifecycle-hooks",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-01-duration-param-type",
+        "task_b": "click-task-03-structured-help-schema",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-01-duration-param-type",
+        "task_b": "click-task-04-config-defaults-precedence",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-01-duration-param-type",
+        "task_b": "click-task-05-shell-completion-matching",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-02-group-lifecycle-hooks",
+        "task_b": "click-task-03-structured-help-schema",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-02-group-lifecycle-hooks",
+        "task_b": "click-task-04-config-defaults-precedence",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-02-group-lifecycle-hooks",
+        "task_b": "click-task-05-shell-completion-matching",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-03-structured-help-schema",
+        "task_b": "click-task-04-config-defaults-precedence",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-03-structured-help-schema",
+        "task_b": "click-task-05-shell-completion-matching",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      },
+      {
+        "task_a": "click-task-04-config-defaults-precedence",
+        "task_b": "click-task-05-shell-completion-matching",
+        "file_jaccard_distance": 1.0,
+        "symbol_jaccard_distance": 1.0
+      }
+    ]
+  },
+  "llm_telemetry": {
+    "provider": "deterministic-ast",
+    "model": "none",
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "notes": []
+  }
+}

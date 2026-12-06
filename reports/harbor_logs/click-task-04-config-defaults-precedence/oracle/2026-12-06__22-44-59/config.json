@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__22-44-59",
+    "jobs_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-04-config-defaults-precedence\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-04-config-defaults-precedence"
+        }
+    ]
+}

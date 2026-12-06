@@ -1,0 +1,51 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e630501..9d92a53 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1536,6 +1536,8 @@ class MultiCommand(Command):
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
++        self._before_invoke_hooks: t.List[t.Callable[["Context", str], t.Any]] = []
++        self._after_invoke_hooks: t.List[t.Callable[["Context", str, t.Any], t.Any]] = []
+ 
+         if self.chain:
+             for param in self.params:
+@@ -1572,6 +1574,20 @@ class MultiCommand(Command):
+         super().format_options(ctx, formatter)
+         self.format_commands(ctx, formatter)
+ 
++    def before_invoke(
++        self, f: t.Callable[["Context", str], t.Any]
++    ) -> t.Callable[["Context", str], t.Any]:
++        """Register a hook called before a resolved subcommand is invoked."""
++        self._before_invoke_hooks.append(f)
++        return f
++
++    def after_invoke(
++        self, f: t.Callable[["Context", str, t.Any], t.Any]
++    ) -> t.Callable[["Context", str, t.Any], t.Any]:
++        """Register a hook called after a resolved subcommand is invoked."""
++        self._after_invoke_hooks.append(f)
++        return f
++
+     def result_callback(self, replace: bool = False) -> t.Callable[[F], F]:
+         """Adds a result callback to the command.  By default if a
+         result callback is already registered this will chain them but
+@@ -1694,7 +1710,15 @@ class MultiCommand(Command):
+                 super().invoke(ctx)
+                 sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
+                 with sub_ctx:
+-                    return _process_result(sub_ctx.command.invoke(sub_ctx))
++                    sub_name = cmd_name or sub_ctx.info_name or ""
++                    for hook in getattr(self, "_before_invoke_hooks", ()):
++                        hook(sub_ctx, sub_name)
++                    rv = sub_ctx.command.invoke(sub_ctx)
++                    for hook in getattr(self, "_after_invoke_hooks", ()):
++                        hook_rv = hook(sub_ctx, sub_name, rv)
++                        if hook_rv is not None:
++                            rv = hook_rv
++                    return _process_result(rv)
+ 
+         # In chain mode we create the contexts step by step, but after the
+         # base command has been invoked.  Because at that point we do not

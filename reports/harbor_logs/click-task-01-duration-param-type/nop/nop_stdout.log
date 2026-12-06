@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:29 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 29s
+Results written to 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-01-duration-param-type\nop\2026-12-06__22-39-36\result.json
+Inspect results by running `harbor view 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-01-duration-param-type\nop`
+Share results by running `harbor upload 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-01-duration-param-type\nop\2026-12-06__22-39-36`
+
+

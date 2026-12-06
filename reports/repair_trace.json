@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "click-task-01-duration-param-type",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "slug": "click-task-02-group-lifecycle-hooks",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "slug": "click-task-03-structured-help-schema",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "slug": "click-task-04-config-defaults-precedence",
+    "attempt": 1,
+    "status": "succeeded"
+  },
+  {
+    "slug": "click-task-05-shell-completion-matching",
+    "attempt": 1,
+    "status": "succeeded"
+  }
+]

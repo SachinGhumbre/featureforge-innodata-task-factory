@@ -1,0 +1,97 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index a70fd58..ea5ea02 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1073,6 +1073,92 @@ def convert_type(ty: t.Optional[t.Any], default: t.Optional[t.Any] = None) -> Pa
+ #: .. versionadded:: 4.0
+ UNPROCESSED = UnprocessedParamType()
+ 
++class DurationParamType(ParamType):
++    """Parse human-readable duration strings (e.g. '30s', '5m', '1h30m', '500ms')."""
++
++    name = "duration"
++    _UNIT_SECONDS = {
++        "ms": 0.001,
++        "s": 1.0,
++        "m": 60.0,
++        "h": 3600.0,
++        "d": 86400.0,
++    }
++    _TOKEN_RE = None
++
++    def __init__(
++        self,
++        unit: str = "seconds",
++        min_seconds: t.Optional[float] = None,
++        max_seconds: t.Optional[float] = None,
++    ) -> None:
++        if unit not in ("seconds", "milliseconds", "timedelta"):
++            raise ValueError(
++                f"Unsupported unit {unit!r}; expected 'seconds', 'milliseconds', or 'timedelta'."
++            )
++        self.unit = unit
++        self.min_seconds = min_seconds
++        self.max_seconds = max_seconds
++
++    def _parse_seconds(
++        self, value: t.Any, param: t.Optional["Parameter"], ctx: t.Optional["Context"]
++    ) -> float:
++        import re
++
++        if isinstance(value, (int, float)) and not isinstance(value, bool):
++            seconds = float(value)
++        elif isinstance(value, str):
++            raw = value.strip().lower()
++            if not raw:
++                self.fail("Duration cannot be empty.", param, ctx)
++            if raw.startswith("-"):
++                self.fail(f"{value!r} cannot be a negative duration.", param, ctx)
++            try:
++                seconds = float(raw)
++            except ValueError:
++                tokens = re.findall(r"(\d+(?:\.\d+)?)\s*([a-z]+)", raw)
++                reconstructed = "".join(f"{num}{unit}" for num, unit in tokens)
++                compact = re.sub(r"\s+", "", raw)
++                if not tokens or reconstructed != compact:
++                    self.fail(f"{value!r} is not a valid duration.", param, ctx)
++                seconds = 0.0
++                for num_s, unit_s in tokens:
++                    if unit_s not in self._UNIT_SECONDS:
++                        self.fail(f"Unknown duration unit {unit_s!r} in {value!r}.", param, ctx)
++                    seconds += float(num_s) * self._UNIT_SECONDS[unit_s]
++        else:
++            self.fail(f"{value!r} is not a valid duration.", param, ctx)
++
++        if seconds < 0:
++            self.fail(f"{value!r} cannot be a negative duration.", param, ctx)
++        if self.min_seconds is not None and seconds < self.min_seconds:
++            self.fail(f"Duration {seconds}s is below minimum {self.min_seconds}s.", param, ctx)
++        if self.max_seconds is not None and seconds > self.max_seconds:
++            self.fail(f"Duration {seconds}s exceeds maximum {self.max_seconds}s.", param, ctx)
++        return seconds
++
++    def convert(
++        self, value: t.Any, param: t.Optional["Parameter"], ctx: t.Optional["Context"]
++    ) -> t.Any:
++        import datetime
++
++        if isinstance(value, datetime.timedelta):
++            seconds = value.total_seconds()
++            if seconds < 0:
++                self.fail("Duration cannot be negative.", param, ctx)
++        else:
++            seconds = self._parse_seconds(value, param, ctx)
++
++        if self.unit == "seconds":
++            return seconds
++        if self.unit == "milliseconds":
++            return seconds * 1000.0
++        return datetime.timedelta(seconds=seconds)
++
++
++DURATION = DurationParamType()
++
++
+ #: A unicode string parameter type which is the implicit default.  This
+ #: can also be selected by using ``str`` as type.
+ STRING = StringParamType()

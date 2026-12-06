@@ -1,0 +1,6 @@
+[
+  "/tests/test_feature_structured_help_schema.py::test_export_command_schema_leaf_command",
+  "/tests/test_feature_structured_help_schema.py::test_export_command_schema_nested_group_and_hidden",
+  "/tests/test_feature_structured_help_schema.py::test_non_serializable_defaults_normalized",
+  "/tests/test_feature_structured_help_schema.py::test_help_formatter_write_structured_json"
+]

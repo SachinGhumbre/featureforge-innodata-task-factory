@@ -1,0 +1,6 @@
+[
+  "/tests/test_feature_config_defaults_precedence.py::test_config_defaults_precedence_chain",
+  "/tests/test_feature_config_defaults_precedence.py::test_config_defaults_callable_and_section",
+  "/tests/test_feature_config_defaults_precedence.py::test_caller_default_map_overrides_config_defaults",
+  "/tests/test_feature_config_defaults_precedence.py::test_config_defaults_does_not_mutate_input"
+]

@@ -1,0 +1,28 @@
+=== REGRESSION ===
+........................................................................ [ 11%]
+...................................x.................................... [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+.....................sssssssssssssssssssss.............................. [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+628 passed, 21 skipped, 1 xfailed in 1.15s
+
+=== FEATURE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 4 items
+
+../tests/test_feature_structured_help_schema.py::test_export_command_schema_leaf_command PASSED [ 25%]
+../tests/test_feature_structured_help_schema.py::test_export_command_schema_nested_group_and_hidden PASSED [ 50%]
+../tests/test_feature_structured_help_schema.py::test_non_serializable_defaults_normalized PASSED [ 75%]
+../tests/test_feature_structured_help_schema.py::test_help_formatter_write_structured_json PASSED [100%]
+
+============================== 4 passed in 0.04s ===============================
+
+REWARD=1.0 (reg_ok=True, feat=4/4)

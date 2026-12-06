@@ -1,0 +1,86 @@
+=== REGRESSION ===
+........................................................................ [ 11%]
+...................................x.................................... [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+.....................sssssssssssssssssssss.............................. [ 77%]
+........................................................................ [ 88%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+628 passed, 21 skipped, 1 xfailed in 1.18s
+
+=== FEATURE ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 4 items
+
+../tests/test_feature_group_lifecycle_hooks.py::test_hooks_fifo_order FAILED [ 25%]
+../tests/test_feature_group_lifecycle_hooks.py::test_before_invoke_abort_blocks_subcommand FAILED [ 50%]
+../tests/test_feature_group_lifecycle_hooks.py::test_after_invoke_transforms_or_preserves_result FAILED [ 75%]
+../tests/test_feature_group_lifecycle_hooks.py::test_group_without_hooks_unchanged FAILED [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_hooks_fifo_order _____________________________
+
+    def test_hooks_fifo_order():
+        events = []
+    
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.before_invoke
+         ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'before_invoke'
+
+/tests/test_feature_group_lifecycle_hooks.py:12: AttributeError
+__________________ test_before_invoke_abort_blocks_subcommand __________________
+
+    def test_before_invoke_abort_blocks_subcommand():
+        ran = []
+    
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.before_invoke
+         ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'before_invoke'
+
+/tests/test_feature_group_lifecycle_hooks.py:53: AttributeError
+_______________ test_after_invoke_transforms_or_preserves_result _______________
+
+    def test_after_invoke_transforms_or_preserves_result():
+        @click.group()
+        def cli():
+            pass
+    
+>       @cli.after_invoke
+         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'after_invoke'
+
+/tests/test_feature_group_lifecycle_hooks.py:72: AttributeError
+______________________ test_group_without_hooks_unchanged ______________________
+
+    def test_group_without_hooks_unchanged():
+        @click.group()
+        def cli():
+            pass
+    
+>       assert hasattr(cli, "before_invoke") and hasattr(cli, "after_invoke")
+E       AssertionError: assert (False)
+E        +  where False = hasattr(<Group cli>, 'before_invoke')
+
+/tests/test_feature_group_lifecycle_hooks.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_group_lifecycle_hooks.py::test_hooks_fifo_order
+FAILED ../tests/test_feature_group_lifecycle_hooks.py::test_before_invoke_abort_blocks_subcommand
+FAILED ../tests/test_feature_group_lifecycle_hooks.py::test_after_invoke_transforms_or_preserves_result
+FAILED ../tests/test_feature_group_lifecycle_hooks.py::test_group_without_hooks_unchanged
+============================== 4 failed in 0.07s ===============================
+
+REWARD=0.0 (reg_ok=True, feat=0/4)

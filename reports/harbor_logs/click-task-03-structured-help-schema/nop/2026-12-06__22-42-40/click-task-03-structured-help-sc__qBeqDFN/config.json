@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-03-structured-help-schema"
+    },
+    "trial_name": "click-task-03-structured-help-sc__qBeqDFN",
+    "trials_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-03-structured-help-schema\\nop\\2026-12-06__22-42-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b0fdf5c6-8f96-4854-947c-c69035627f72"
+}

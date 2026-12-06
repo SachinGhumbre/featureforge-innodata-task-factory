@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-05-shell-completion-matching"
+    },
+    "trial_name": "click-task-05-shell-completion-m__7yfXhza",
+    "trials_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-05-shell-completion-matching\\oracle\\2026-12-06__22-46-20",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "63f1113d-7df6-429d-ae90-e8421f698439"
+}

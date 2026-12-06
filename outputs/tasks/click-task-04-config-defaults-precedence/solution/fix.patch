@@ -1,0 +1,46 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index bcf8906..249b4dd 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -24,6 +24,41 @@ _AnyCallable = t.Callable[..., t.Any]
+ FC = t.TypeVar("FC", bound=t.Union[_AnyCallable, Command])
+ 
+ 
++def config_defaults(
++    mapping_or_callable: dict[str, t.Any] | t.Callable[[], dict[str, t.Any]],
++    section: str | None = None,
++) -> t.Callable[[t.Any], t.Any]:
++    """Attach layered configuration defaults to a Click Command or Group.
++
++    Precedence: CLI flag > envvar > caller default_map > config_defaults > Option(default).
++    """
++
++    def decorator(cmd: t.Any) -> t.Any:
++        orig_make_context = cmd.make_context
++
++        def wrapped_make_context(
++            info_name: str | None,
++            args: list[str],
++            parent: Context | None = None,
++            **extra: t.Any,
++        ) -> Context:
++            raw = mapping_or_callable() if callable(mapping_or_callable) else mapping_or_callable
++            overlay = raw.get(section, {}) if section else raw
++            if not isinstance(overlay, dict):
++                overlay = {}
++            caller_map = extra.get("default_map")
++            merged = dict(overlay)
++            if isinstance(caller_map, dict):
++                merged.update(caller_map)
++            extra["default_map"] = merged
++            return orig_make_context(info_name, args, parent=parent, **extra)
++
++        cmd.make_context = wrapped_make_context
++        return cmd
++
++    return decorator
++
++
+ def pass_context(f: "t.Callable[te.Concatenate[Context, P], R]") -> "t.Callable[P, R]":
+     """Marks a callback as wanting to receive the current context
+     object as first argument.

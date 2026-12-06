@@ -1,0 +1,82 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 07d0f09..82d3bb1 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -189,6 +189,51 @@ complete --no-files --command %(prog_name)s --arguments \
+ """
+ 
+ 
++def match_completions(
++    items: t.Iterable[CompletionItem],
++    incomplete: str,
++    mode: str = "prefix",
++    case_sensitive: bool = False,
++) -> t.List[CompletionItem]:
++    """Filter and rank CompletionItem objects using 'prefix', 'substring', or 'fuzzy' matching."""
++    if mode not in ("prefix", "substring", "fuzzy"):
++        raise ValueError(f"Unsupported completion mode {mode!r}; expected 'prefix', 'substring', or 'fuzzy'.")
++
++    items_list = list(items)
++    if not incomplete:
++        return items_list
++
++    needle = incomplete if case_sensitive else incomplete.lower()
++    if mode == "prefix":
++        return [
++            it for it in items_list
++            if (str(it.value) if case_sensitive else str(it.value).lower()).startswith(needle)
++        ]
++    if mode == "substring":
++        return [
++            it for it in items_list
++            if needle in (str(it.value) if case_sensitive else str(it.value).lower())
++        ]
++
++    # Fuzzy ordered subsequence with deterministic ranking: prefix (0) < substring (1) < subsequence (2)
++    scored: list[tuple[int, int, CompletionItem]] = []
++    for idx, it in enumerate(items_list):
++        hay = str(it.value) if case_sensitive else str(it.value).lower()
++        if hay.startswith(needle):
++            scored.append((0, idx, it))
++        elif needle in hay:
++            scored.append((1, idx, it))
++        else:
++            pos = 0
++            for ch in hay:
++                if pos < len(needle) and ch == needle[pos]:
++                    pos += 1
++            if pos == len(needle):
++                scored.append((2, idx, it))
++    scored.sort(key=lambda row: (row[0], row[1]))
++    return [row[2] for row in scored]
++
++
+ class ShellComplete:
+     """Base class for providing shell completion support. A subclass for
+     a given shell will override attributes and methods to implement the
+@@ -223,6 +268,8 @@ class ShellComplete:
+         self.cli = cli
+         self.ctx_args = ctx_args
+         self.prog_name = prog_name
++        self.match_mode = "prefix"
++        self.case_sensitive = True
+         self.complete_var = complete_var
+ 
+     @property
+@@ -260,6 +307,16 @@ class ShellComplete:
+         """
+         raise NotImplementedError
+ 
++    def filter_completions(
++        self, items: t.Iterable[CompletionItem], incomplete: str
++    ) -> t.List[CompletionItem]:
++        return match_completions(
++            items,
++            incomplete,
++            mode=getattr(self, "match_mode", "prefix"),
++            case_sensitive=getattr(self, "case_sensitive", True),
++        )
++
+     def get_completions(
+         self, args: t.List[str], incomplete: str
+     ) -> t.List[CompletionItem]:

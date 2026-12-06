@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-02-group-lifecycle-hooks"
+    },
+    "trial_name": "click-task-02-group-lifecycle-ho__Ee42dvz",
+    "trials_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-02-group-lifecycle-hooks\\nop\\2026-12-06__22-47-48",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9aee52fe-6f3d-4c01-ae00-1276a1dabb2d"
+}

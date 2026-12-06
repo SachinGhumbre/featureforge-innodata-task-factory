@@ -1,0 +1,28 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:32 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 33s
+Results written to 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-04-config-defaults-precedence\oracle\2026-12-06__22-44-59\resul
+t.json
+Inspect results by running `harbor view 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-04-config-defaults-precedence\oracle`
+Share results by running `harbor upload 
+C:\Users\sachi\google-startup\FeatureForge-Innodata-TaskFactory\reports\harbor_
+logs\click-task-04-config-defaults-precedence\oracle\2026-12-06__22-44-59`
+
+

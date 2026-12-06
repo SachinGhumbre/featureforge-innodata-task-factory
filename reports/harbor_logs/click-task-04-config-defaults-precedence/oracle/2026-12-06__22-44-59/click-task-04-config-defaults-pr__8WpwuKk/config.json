@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\outputs\\tasks\\click-task-04-config-defaults-precedence"
+    },
+    "trial_name": "click-task-04-config-defaults-pr__8WpwuKk",
+    "trials_dir": "C:\\Users\\sachi\\google-startup\\FeatureForge-Innodata-TaskFactory\\reports\\harbor_logs\\click-task-04-config-defaults-precedence\\oracle\\2026-12-06__22-44-59",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "92556a6e-7fe8-404e-9781-c68c09423231"
+}
