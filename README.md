@@ -176,11 +176,17 @@ pytest tests/ -v
 
 ### 3. Generate All 5 Tasks & Run 3-Gate Validation
 ```bash
+# Full run: synthesizes 5 tasks + 10 Harbor Docker runs (nop & oracle) + 15 mutation tests (~6-7 min; prints live progress bar & ETA)
 featureforge run
-```
 
-### 4. Validate Any Task Directly with Harbor
+# Fast local mode: synthesizes 5 tasks + mutation tests without Docker Harbor runs (~45 sec)
+featureforge run --skip-harbor
+```
+*A live progress bar (`[########----------------] 32% | Elapsed | Est. Remaining`) and 5-second heartbeat timer display real-time progress during Docker image builds and test runs.*
+
+### 4. Validate Any Task Directly with Harbor & View Reports
 ```bash
 harbor run -p outputs/tasks/click-task-01-duration-param-type -a nop -k 1 -o reports/harbor_logs/manual_nop --no-delete -y
 harbor run -p outputs/tasks/click-task-01-duration-param-type -a oracle -k 1 -o reports/harbor_logs/manual_oracle --no-delete -y
+featureforge report
 ```
