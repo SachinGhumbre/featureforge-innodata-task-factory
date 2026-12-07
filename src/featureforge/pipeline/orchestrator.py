@@ -27,16 +27,20 @@ def run_factory(cfg: FactoryConfig, run_harbor: bool = True, run_mutations: bool
     cfg.outputs_dir.mkdir(parents=True, exist_ok=True)
 
     # Stage 1: Analyze repository & pin 40-char base_commit
+    print("[Stage 1/5] RepoAnalyzer: cloning pallets/click, running baseline pytest & AST capability map...", flush=True)
     snap: RepoSnapshot = analyze_repository(cfg, adapter)
+    print(f"            Pinned base_commit={snap.base_commit} ({len(snap.pass_to_pass)} passing baseline tests)", flush=True)
 
     # Stage 2: Plan 5 orthogonal feature tasks + verify upstream novelty
+    print("[Stage 2/5] DiversityPlanner: planning 5 orthogonal feature axes & checking upstream novelty...", flush=True)
     specs = plan_features(snap.repo_path, llm=llm)
 
     repair_trace: list[dict[str, Any]] = []
     built_meta: list[dict[str, Any]] = []
     task_dirs: list[Path] = []
 
-    for spec in specs:
+    for idx, spec in enumerate(specs, start=1):
+        print(f"[Stage 3-5] ({idx}/{len(specs)}) Building & packaging {spec['slug']}...", flush=True)
         # Stage 3: SpecArchitect + Anti-Leakage Linter
         instruction_md = generate_instruction(spec, llm=llm)
 
@@ -69,20 +73,28 @@ def run_factory(cfg: FactoryConfig, run_harbor: bool = True, run_mutations: bool
 
     # Diversity Matrix
     diversity = compute_diversity_matrix(built_meta, output_path=cfg.reports_dir / "diversity_matrix.json")
+    print(f"[Diversity] Mean file Jaccard={diversity['mean_file_jaccard_distance']}, symbol Jaccard={diversity['mean_symbol_jaccard_distance']}", flush=True)
 
     # 3-Gate Validation
     task_results: list[dict[str, Any]] = []
-    for meta, task_dir in zip(built_meta, task_dirs):
+    for idx, (meta, task_dir) in enumerate(zip(built_meta, task_dirs), start=1):
         row = dict(meta)
         if run_harbor:
+            print(f"[Gate 1/3] ({idx}/{len(task_dirs)}) Harbor nop: {task_dir.name} (Docker build + test)...", flush=True)
             nop_res = run_harbor_agent(task_dir, "nop", cfg.harbor_logs_dir)
+            print(f"           -> nop reward = {nop_res['reward']}", flush=True)
+            print(f"[Gate 2/3] ({idx}/{len(task_dirs)}) Harbor oracle: {task_dir.name}...", flush=True)
             ora_res = run_harbor_agent(task_dir, "oracle", cfg.harbor_logs_dir)
+            print(f"           -> oracle reward = {ora_res['reward']}", flush=True)
             row["nop_reward"] = nop_res["reward"]
             row["oracle_reward"] = ora_res["reward"]
         if run_mutations:
-            row["mutation"] = run_mutation_testing(
+            print(f"[Gate 3/3] ({idx}/{len(task_dirs)}) Mutation testing: {task_dir.name}...", flush=True)
+            mut_res = run_mutation_testing(
                 snap.repo_path, snap.base_commit, task_dir, cfg.worktrees_dir
             )
+            print(f"           -> killed {mut_res['mutants_killed']}/{mut_res['mutants_total']} ({mut_res['kill_rate_pct']}%)", flush=True)
+            row["mutation"] = mut_res
         task_results.append(row)
 
     write_validation_reports(

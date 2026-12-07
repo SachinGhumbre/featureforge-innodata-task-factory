@@ -50,7 +50,7 @@ def analyze_repository(cfg: FactoryConfig, adapter: ClickAdapter) -> RepoSnapsho
 
     # Install click editable into the active environment for baseline verification
     subprocess.run(
-        [sys.executable, "-m", "pip", "install", "--quiet", "--no-deps", "-e", str(repo_path)],
+        [sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--quiet", "--no-deps", "-e", str(repo_path)],
         check=True,
     )
 
